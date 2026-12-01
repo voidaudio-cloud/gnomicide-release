@@ -1,6 +1,6 @@
-# Gnomicide 4.1.0 Release Notes
+# Gnomicide 4.1.1 Release Notes
 
-- **1-Click Installer (`GnomicideSetup.exe`)**: Finds WoW Forever automatically, backs up and installs the addon into `Interface\AddOns\Gnomicide`, installs Gnomicide Sync to `%LOCALAPPDATA%\GnomicideSync`, registers tray autostart, and provides a clean Uninstall flow.
-- **Seamless Sync Write-Back**: `GnomicideSync` / `GnomicideSyncTray` writes fresh Squad Cloud snapshots right after SavedVariables changes (with settle detection, sharing-lock retry, and `.bak` atomic replacement), avoids timestamp-only rewrite loops, and shows one plain tray message (`"Sync is on. Log out to character select and back for fresh Squad Cloud data."`).
-- **SHA256-Verified Self-Update Channel**: Checks `https://gnomicide.itzkore.cz/api/gnomicide.php?a=version` (plus public GitHub release assets when configured) and only replaces addon files while WoW is closed.
-- **AddOn Package**: Includes packaged `Gnomicide-4.1.0.zip` and `SHA256SUMS` verification manifest.
+- **Single `Gnomicide.exe` Desktop App**: Combines 1-click WoW addon install/update, migration from earlier 4.0.x/4.1.0 installs, tray sync daemon, live status popup, self-updater, and clean uninstall into one Gnomicide Squad desktop executable.
+- **Custom Squad Crest Icon**: Multi-size (`16`/`32`/`48`/`256`) Gnomicide Squad `.ico` embedded in `Gnomicide.exe` and the notification tray.
+- **Security & Reliability**: Cloudflare IPv4/IPv6 CIDR validation on proxy IP headers, timestamp-loop suppression on `Gnomicide.lua` write-back, seamless write-back while WoW runs, and SHA256-verified self-updates (addon swaps only while WoW is closed).
+- **Downloads**: Single `Gnomicide.exe` installer/desktop app, `Gnomicide-4.1.1.zip` (addon only, `https://gnomicide.itzkore.cz`), and `SHA256SUMS`.

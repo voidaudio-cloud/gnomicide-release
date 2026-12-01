@@ -1,34 +1,34 @@
-# Gnomicide — WoW Forever Containment Tracker & Gnomicide Sync
+# Gnomicide — WoW Forever Containment Tracker & Desktop App
 
-Gnomicide is a World of Warcraft Forever (`1.60.1`) addon that tracks Horde vs. Gnome PvP containments and syncs shared War Room standings via [Squad Cloud](https://gnomicide.itzkore.cz).
+Gnomicide is a World of Warcraft Forever (`1.60.1`) addon that tracks Horde vs. Gnome PvP containments and syncs Squad Cloud standings to [Squad Cloud](https://gnomicide.itzkore.cz).
 
-## 1-Click Install (Windows)
+## One-File Windows Desktop App (`Gnomicide.exe`)
 
-1. Download **`GnomicideSetup.exe`** and verify its SHA256 against `SHA256SUMS`.
-2. Double-click **`GnomicideSetup.exe`**:
+1. Download **`Gnomicide.exe`** and verify its SHA256 against `SHA256SUMS`.
+   *(Windows SmartScreen may ask once on unsigned builds: click `More info -> Run anyway`.)*
+2. Double-click **`Gnomicide.exe`** and click **Install & start sync**:
    - Auto-detects your WoW Forever `_forever_` folder (or lets you pick it).
-   - Backs up any existing `Interface\AddOns\Gnomicide` folder and extracts the addon.
-   - Installs **`GnomicideSync.exe`** and **`GnomicideSyncTray.exe`** into `%LOCALAPPDATA%\GnomicideSync`.
-   - Registers autostart and starts **`GnomicideSyncTray.exe`** in your notification tray.
-   - Only requests administrator permission if your WoW folder is inside a protected directory such as `Program Files`.
-3. When WoW is already running, log out to character select and enter the world again for fresh Squad Cloud data (and use `/reload` or exit to flush local kills out).
+   - Backs up any existing `Interface\AddOns\Gnomicide` folder and installs the addon.
+   - Installs itself to `%LOCALAPPDATA%\Gnomicide\Gnomicide.exe`, migrates older installs if present, registers tray autostart, and starts tray sync in the background.
+   - Left-click the tray crest icon anytime for status (`Sync now`, `Pause`, `Check for updates`, `Open War Room`, `Start with Windows`, `Uninstall`, `Quit`).
+3. Log out to character select and enter world again to pull fresh Squad Cloud data; use `/reload` or exit to flush local kills out.
 
-Manual install alternative: unzip `Gnomicide-<version>.zip` into `Interface\AddOns\` and run `GnomicideSyncTray.exe` directly.
+Manual install option: extract `Gnomicide-<version>.zip` into `Interface\AddOns\`.
 
-## What Gnomicide Sync Does & Privacy
+## What Gnomicide Sends & Privacy
 
-- Watches `WTF\Account\*\SavedVariables\Gnomicide.lua` on your PC without touching game memory.
-- Sends signed kill-summary packets to `https://gnomicide.itzkore.cz` over HTTPS (`anonymous` summary mode sends no character name or guild).
-- Writes `pendingSnapToken` and `pendingSnapTokenV2` back atomically (with `.bak` backup) when standings change.
-- Never collects passwords, private whispers, bags, or exact map coordinates.
+- Watches `WTF\Account\*\SavedVariables\Gnomicide.lua` without reading or hooking game memory.
+- Sends signed containment summaries over HTTPS to `https://gnomicide.itzkore.cz` (`anonymous` mode sends zero character/guild names).
+- Writes `pendingSnapToken` and `pendingSnapTokenV2` back safely via atomic replace and `.bak` backup only when standings change.
+- Never collects passwords, private whispers, bags, or map coordinates.
 
 ## Security & SHA256 Verification
 
-- The Windows `.exe` binaries are unsigned; Windows Defender SmartScreen may show a prompt — click **More info** -> **Run anyway**.
+- `Gnomicide.exe` is unsigned; Windows Defender SmartScreen may show a prompt once — click **More info** -> **Run anyway**.
 - Verify downloaded files against `SHA256SUMS` before running:
-  - PowerShell: `Get-FileHash GnomicideSetup.exe -Algorithm SHA256`
-  - Command Prompt: `certutil -hashfile GnomicideSetup.exe SHA256`
+  - PowerShell: `Get-FileHash Gnomicide.exe -Algorithm SHA256`
+  - Command Prompt: `certutil -hashfile Gnomicide.exe SHA256`
 
 ## Uninstall
 
-Run **`GnomicideSetup.exe`** and click **Uninstall** (or pass `--uninstall` on the CLI). It removes Gnomicide Sync and its autostart registry entry and asks before deleting the WoW addon folder.
+Open **`Gnomicide.exe`** and click **Uninstall** (or run `Gnomicide.exe --uninstall`), then pick whether to keep or remove the WoW addon folder.
