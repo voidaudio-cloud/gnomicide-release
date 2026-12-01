@@ -1,34 +1,33 @@
-# Gnomicide — WoW Forever Containment Tracker & Desktop App
+# Gnomicide v4.1.2 — WoW Forever Containment Tracker & Desktop App
 
-Gnomicide is a World of Warcraft Forever (`1.60.1`) addon that tracks Horde vs. Gnome PvP containments and syncs Squad Cloud standings to [Squad Cloud](https://gnomicide.itzkore.cz).
+Gnomicide is a WoW Forever (`Interface 16001`, client `1.60.1`) Horde PvP addon that tracks enemy gnome containments and syncs live Squad Cloud standings to [https://gnomicide.itzkore.cz](https://gnomicide.itzkore.cz).
 
-## One-File Windows Desktop App (`Gnomicide.exe`)
+## Getting Started (`Gnomicide.exe`)
 
-1. Download **`Gnomicide.exe`** and verify its SHA256 against `SHA256SUMS`.
-   *(Windows SmartScreen may ask once on unsigned builds: click `More info -> Run anyway`.)*
-2. Double-click **`Gnomicide.exe`** and click **Install & start sync**:
-   - Auto-detects your WoW Forever `_forever_` folder (or lets you pick it).
-   - Backs up any existing `Interface\AddOns\Gnomicide` folder and installs the addon.
-   - Installs itself to `%LOCALAPPDATA%\Gnomicide\Gnomicide.exe`, migrates older installs if present, registers tray autostart, and starts tray sync in the background.
-   - Left-click the tray crest icon anytime for status (`Sync now`, `Pause`, `Check for updates`, `Open War Room`, `Start with Windows`, `Uninstall`, `Quit`).
-3. Log out to character select and enter world again to pull fresh Squad Cloud data; use `/reload` or exit to flush local kills out.
+1. Download **`Gnomicide.exe`** and verify its digest against `SHA256SUMS`:
+   - PowerShell: `Get-FileHash Gnomicide.exe -Algorithm SHA256`
+   - Command Prompt: `certutil -hashfile Gnomicide.exe SHA256`
+   - *Windows Defender SmartScreen:* unsigned builds prompt once — click **More info** -> **Run anyway**.
+2. Double-click **`Gnomicide.exe`** to open the 4-step Install Wizard:
+   - **Welcome & Setup:** checks your `_forever_` folder (use `Change...` if needed) and enables Desktop shortcut, Start Menu shortcut, and Start with Windows.
+   - **Live Install & Done:** backs up your old addon, installs addon + desktop app, registers Windows Apps & Features, and starts tray sync.
+3. Manual addon-only option: extract `Gnomicide-<version>.zip` into `Interface\AddOns\`.
 
-Manual install option: extract `Gnomicide-<version>.zip` into `Interface\AddOns\`.
+## Why Logout, Enter World & the Oath
 
-## What Gnomicide Sends & Privacy
+- WoW loads SavedVariables when a character enters the world and writes kills on logout or `/reload`.
+- Right after installing or updating, **log out to character select -> click Enter World -> type `/gnm` and seal the Oath** so tracking and Squad Cloud opt-in become active.
 
-- Watches `WTF\Account\*\SavedVariables\Gnomicide.lua` without reading or hooking game memory.
-- Sends signed containment summaries over HTTPS to `https://gnomicide.itzkore.cz` (`anonymous` mode sends zero character/guild names).
-- Writes `pendingSnapToken` and `pendingSnapTokenV2` back safely via atomic replace and `.bak` backup only when standings change.
-- Never collects passwords, private whispers, bags, or map coordinates.
+## How Sync & Shortcuts Work
 
-## Security & SHA256 Verification
+- Double-clicking **Gnomicide** (Desktop, Start Menu, or `%LOCALAPPDATA%\Gnomicide\Gnomicide.exe`) or left-clicking the tray crest opens the control window (`Sync now`, `Manage`, `Help`, `Pause`, `Check for updates`, `Open War Room`, `Uninstall`).
+- Watches `WTF\Account\*\SavedVariables\Gnomicide.lua` without reading game memory; zero player coordinates, whispers, bags, or passwords are ever collected.
 
-- `Gnomicide.exe` is unsigned; Windows Defender SmartScreen may show a prompt once — click **More info** -> **Run anyway**.
-- Verify downloaded files against `SHA256SUMS` before running:
-  - PowerShell: `Get-FileHash Gnomicide.exe -Algorithm SHA256`
-  - Command Prompt: `certutil -hashfile Gnomicide.exe SHA256`
+## Troubleshooting
 
-## Uninstall
+- **Tray window not opening?** Update to `4.1.2+`, or left-click the tray crest icon and check hidden tray icons near the clock.
+- **Standings not updating?** Make sure Sync is not paused, check the WoW folder in `Manage` -> `Repair`, then `/reload` in WoW.
 
-Open **`Gnomicide.exe`** and click **Uninstall** (or run `Gnomicide.exe --uninstall`), then pick whether to keep or remove the WoW addon folder.
+## Manage, Repair & Uninstall
+
+- Open **`Manage`** in the app window (or select Gnomicide in **Windows Apps & Features**) to **Update**, **Repair**, or **Uninstall**. Uninstall lets you keep both your WoW AddOn folder and saved kill history.

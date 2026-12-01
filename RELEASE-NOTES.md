@@ -1,6 +1,7 @@
-# Gnomicide 4.1.1 Release Notes
+# Gnomicide 4.1.2 Release Notes
 
-- **Single `Gnomicide.exe` Desktop App**: Combines 1-click WoW addon install/update, migration from earlier 4.0.x/4.1.0 installs, tray sync daemon, live status popup, self-updater, and clean uninstall into one Gnomicide Squad desktop executable.
-- **Custom Squad Crest Icon**: Multi-size (`16`/`32`/`48`/`256`) Gnomicide Squad `.ico` embedded in `Gnomicide.exe` and the notification tray.
-- **Security & Reliability**: Cloudflare IPv4/IPv6 CIDR validation on proxy IP headers, timestamp-loop suppression on `Gnomicide.lua` write-back, seamless write-back while WoW runs, and SHA256-verified self-updates (addon swaps only while WoW is closed).
-- **Downloads**: Single `Gnomicide.exe` installer/desktop app, `Gnomicide-4.1.1.zip` (addon only, `https://gnomicide.itzkore.cz`), and `SHA256SUMS`.
+- **4-Step Setup & Maintenance Wizard:** Guided Install, Update, Repair, and Uninstall inside `Gnomicide.exe` (`Welcome -> Options -> Live Progress -> Done`), reachable anytime via `Manage` or Windows Apps & Features.
+- **Built-In Help & Player README:** In-app `Help` / Guide view covering setup, sync, logout/Enter World, the Oath, troubleshooting, and uninstall, paired with a player-friendly README.
+- **Tray Focus & Window Activation Fix:** Eager UI handle creation + `SynchronizationContext` marshaling so double-clicking `Gnomicide.exe` or clicking the tray icon reliably opens and focuses the window while tray sync runs.
+- **Shortcuts & Windows Apps & Features:** Start Menu and Desktop `Gnomicide.lnk` shortcuts enabled by default, plus per-user Apps & Features registration (`UninstallString` / `ModifyPath`).
+- **Downloads:** Single `Gnomicide.exe`, `Gnomicide-4.1.2.zip` (addon only, `https://gnomicide.itzkore.cz`), and `SHA256SUMS`.
