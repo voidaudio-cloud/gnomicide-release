@@ -1,4 +1,4 @@
-# Gnomicide v4.1.2 — WoW Forever Containment Tracker & Desktop App
+# Gnomicide v4.1.3 — WoW Forever Containment Tracker & Desktop App
 
 Gnomicide is a WoW Forever (`Interface 16001`, client `1.60.1`) Horde PvP addon that tracks enemy gnome containments and syncs live Squad Cloud standings to [https://gnomicide.itzkore.cz](https://gnomicide.itzkore.cz).
 
@@ -25,8 +25,8 @@ Gnomicide is a WoW Forever (`Interface 16001`, client `1.60.1`) Horde PvP addon 
 
 ## Troubleshooting
 
-- **Tray window not opening?** Update to `4.1.2+`, or left-click the tray crest icon and check hidden tray icons near the clock.
-- **Standings not updating?** Make sure Sync is not paused, check the WoW folder in `Manage` -> `Repair`, then `/reload` in WoW.
+- **Tray window not opening?** Update to `4.1.3+`, or left-click the tray crest icon and check hidden tray icons near the clock.
+- **Standings not updating?** Make sure Sync is not paused, check the WoW folder in `Manage` -> `Repair`, check logs in `%LOCALAPPDATA%\Gnomicide\logs\`, then `/reload` in WoW.
 
 ## Manage, Repair & Uninstall
 
