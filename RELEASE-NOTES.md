@@ -1,6 +1,4 @@
-# Gnomicide 4.1.3 Release Notes
+# Gnomicide 4.1.4 Release Notes
 
-- **Crash Logging & In-Window Recovery:** Captures unhandled UI/AppDomain/task exceptions into rolling `%LOCALAPPDATA%\Gnomicide\logs\gnomicide-<date>.log` files, fixes background tray balloon/IPC threading hazards, and renders an inline error screen with **Open log** and **Restart** instead of exiting silently.
-- **Autostart & Keep-Alive Resilience:** Adds per-user `GnomicideKeepAlive` scheduled-task recovery alongside Startup Run registration and recovers abandoned IPC locks automatically.
-- **In-Game AddOn Heartbeat Warning:** Stamps `appHeartbeatAt` + `appVersion` into SavedVariables and shows a dismissable amber note on the HUD & Sync tab when `Gnomicide.exe` has stopped for 24+ hours.
-- **Downloads:** Single `Gnomicide.exe`, `Gnomicide-4.1.3.zip` (addon only, `https://gnomicide.itzkore.cz`), and `SHA256SUMS`.
+- **HUD Kill Counts Row Restored:** Shows lifetime kills, weekly kills, and streak directly on the HUD stats box (`"31 kills | 4 this week | streak 2"`) while preserving the XP delta sentence, `Rank X | Y%`, compact 6-digit fit at `320px` minimum width, `#db.kills` floor, hover counters, lock button, and the 24 h stale desktop app warning.
+- **Downloads:** Single `Gnomicide.exe`, `Gnomicide-4.1.4.zip` (addon only, `https://gnomicide.itzkore.cz`), and `SHA256SUMS`.
